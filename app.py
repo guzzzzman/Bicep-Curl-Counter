@@ -17,6 +17,8 @@ class App:
         self.extended = False
         self.contracted = False
         self.last_prediction = 0
+
+        self.model = None
         
         self.counting_enabled = False
         
@@ -34,14 +36,38 @@ class App:
         self.canvas = tk.Canvas(self.window, width = self.camera.width, heihgt = self.camera.height)
         self.canvas.pack()
 
-        self.btn_toggleauto = tk.Button(self.window, tezt = "Toggle Counting", command = self.couting_toggle)
+        self.btn_toggleauto = tk.Button(self.window, text = "Toggle Counting", width = 50, command = self.couting_toggle)
         self.btn_toggleauto.pack(anchor = tk.CENTER, expand = True)
 
-        self.btn_class_one = tk.Button(self.window, tezt = "Exrended", command=lambda: self.save_for_class(1))
+        self.btn_class_one = tk.Button(self.window, text = "Extended", width = 50, command=lambda: self.save_for_class(1))
         self.btn_class_one.pack(anchor = tk.CENTER, expand = True)
+
+        self.btn_class_two = tk.Button(self.window, text = "Contracted", width = 50, command=lambda: self.save_for_class(2))
+        self.btn_class_two.pack(anchor = tk.CENTER, expand = True)
+
+        self.btn_train = tk.Button(self.window, text = "Train Model", width = 50, command=lambda: self.model.train_model(self.counters))
+        self.btn_train.pack(anchor = tk.CENTER, expand = True)
+
+        self.btn_reset = tk.Button(self.window, text = "Reset", width = 50, command= self.reset)
+        self.btn_reset.pack(anchor = tk.CENTER, expand = True)
+
+        self.counter_label = tk.lable(self.window, text = f"{self.rep_counter}")
+        self.conuter_label.config(font = ("Arial", 24))
+        self.counter_label.pack(anchor = tk.CENTER, expand = True)
+
     def update(self):
         pass
+    def predict(self):
+        pass
     def counting_toggle(self):
-        pass
+        self.counting_enabled = not self.counting_enabled
     def save_for_class(self, class_num):
-        pass
+        ret, frame = self.camera.get_frame()
+        if not_os.path.exists("1"):
+            os.mkdir("1")
+        if not os.path.exists("2"):
+            os.mkdir("2")
+
+            cv2.imrite(f"{class_num}/frame{self.counters[class_num - 1]}.jpg", cv2.cvtColor(frame, cv2.COLOR_RBG2GRAY))
+    def rest(self):
+        self.rep_counter = 0
